@@ -60,3 +60,4 @@ server.log
 # Empty dirs
 /mini-services/
 db/*.db
+/out

@@ -33,6 +33,38 @@ bun install   # hoặc npm install / pnpm install
 bun run dev   # mở http://localhost:3000
 ```
 
+## 🌐 Deploy lên GitHub Pages
+
+Repo này đã có sẵn GitHub Actions workflow tự động build & deploy lên GitHub Pages.
+
+### Cách kích hoạt (chỉ làm 1 lần):
+
+1. Push code lên branch `main` (đã làm rồi)
+2. Vào repo trên GitHub → **Settings** → **Pages**
+3. Mục **Build and deployment** → **Source**: chọn **GitHub Actions**
+4. Workflow `.github/workflows/deploy.yml` sẽ tự chạy mỗi khi push.
+   Xem tiến trình tại tab **Actions** trên GitHub.
+5. Sau ~1-2 phút, trang sẽ live tại:
+   **https://huyhandsome6996.github.io/lamgamecoban/**
+
+### Build local (kiểm tra trước khi push)
+
+```bash
+bun run build:gh   # tạo thư mục out/ chứa static site
+```
+
+### Lưu ý khi dùng trên GitHub Pages
+
+- Trang gọi **Judge0 public** (`https://ce.judge0.com`) trực tiếp từ trình duyệt
+  (Judge0 có CORS). Nếu Judge0 public bị rate-limit, bạn có thể tự host Judge0
+  rồi mở DevTools Console và chạy:
+  ```js
+  localStorage.setItem("judge0_base_url", "http://localhost:2358");
+  ```
+  (Lưu ý: trình duyệt chặn HTTPS page gọi HTTP — chỉ dùng cho dev local.)
+- `basePath` được set tự động thành `/lamgamecoban` khi build.
+- File `.nojekyll` trong `public/` đảm bảo GitHub Pages không bỏ qua các file `_next/`.
+
 ## ⚙️ Cấu hình Judge0
 
 Mặc định app dùng **public Judge0** tại `https://ce.judge0.com` (không cần API key).

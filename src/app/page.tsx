@@ -17,6 +17,7 @@ import {
 import { lessons, getLesson, type Lesson } from "@/data/lessons";
 import CodeEditor from "@/components/python/code-editor";
 import OutputConsole, { type RunResult } from "@/components/python/output-console";
+import { runPythonCode } from "@/lib/judge0-client";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -115,37 +116,34 @@ export default function Page() {
     setLoading(true);
     setResult(null);
     try {
-      const res = await fetch("/api/run-code", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          code,
-          stdin,
-          expectedOutput: activeLesson.exercise.expectedOutput,
-        }),
+      const data = await runPythonCode({
+        code,
+        stdin,
+        expectedOutput: activeLesson.exercise.expectedOutput,
       });
-      const data = (await res.json()) as RunResult;
-      if (!res.ok) {
-        setResult(data);
+
+      setResult(data);
+
+      if (data.error) {
         toast.error("Chạy code thất bại. Xem console để biết chi tiết.");
-      } else {
-        setResult(data);
-        if (data.passed === true) {
-          toast.success("🎉 Chính xác! Bạn đã hoàn thành bài tập.");
-          const next = { ...completed, [activeId]: true };
-          setCompleted(next);
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-          } catch {
-            /* noop */
-          }
-        } else if (data.passed === false) {
-          toast.warning("Chưa đúng kết quả. Hãy xem console và thử lại.");
-        } else if (data.status?.id === 3) {
-          toast.success("Chạy thành công!");
-        } else {
-          toast.error("Code có lỗi. Xem console để biết chi tiết.");
+        return;
+      }
+
+      if (data.passed === true) {
+        toast.success("🎉 Chính xác! Bạn đã hoàn thành bài tập.");
+        const next = { ...completed, [activeId]: true };
+        setCompleted(next);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        } catch {
+          /* noop */
         }
+      } else if (data.passed === false) {
+        toast.warning("Chưa đúng kết quả. Hãy xem console và thử lại.");
+      } else if (data.status?.id === 3) {
+        toast.success("Chạy thành công!");
+      } else if (data.status?.id && data.status.id !== 0) {
+        toast.error("Code có lỗi. Xem console để biết chi tiết.");
       }
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Lỗi không xác định";
@@ -157,7 +155,7 @@ export default function Page() {
         message: "",
         error: msg,
       });
-      toast.error("Không thể kết nối tới server.");
+      toast.error("Không thể kết nối tới Judge0.");
     } finally {
       setLoading(false);
     }
