@@ -1,0 +1,10 @@
+1:"$Sreact.fragment"
+2:I[47257,["/lamgamecoban/_next/static/chunks/2f236954d6a65e12.js"],"ClientPageRoot"]
+3:I[52683,["/lamgamecoban/_next/static/chunks/4ed3d6cfc395e8f7.js","/lamgamecoban/_next/static/chunks/2f5e8aa0582bb860.js","/lamgamecoban/_next/static/chunks/677cdef7a7900681.js"],"default"]
+6:I[97367,["/lamgamecoban/_next/static/chunks/2f236954d6a65e12.js"],"OutletBoundary"]
+7:"$Sreact.suspense"
+:HL["/lamgamecoban/_next/static/chunks/920ddcad96e11999.css","style"]
+0:{"buildId":"TXa-DYq9eRtDm-bf7pvhh","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","link","0",{"rel":"stylesheet","href":"/lamgamecoban/_next/static/chunks/920ddcad96e11999.css","precedence":"next"}],["$","script","script-0",{"src":"/lamgamecoban/_next/static/chunks/677cdef7a7900681.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
+4:{}
+5:"$0:rsc:props:children:0:props:serverProvidedParams:params"
+8:null
